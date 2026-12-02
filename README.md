@@ -13,7 +13,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 글 미리보기
+
+`content/articles/`에 Markdown 파일을 추가하면 파일명이 글 주소가 됩니다. `title`, `description`, `date`(YYYY-MM-DD), `tags`를 frontmatter에 적고 아래에 본문을 작성합니다. `category`는 `ai`, `frontend`, `experiment`, `note` 중 하나이며 기본값은 `note`입니다. `preview: true`는 화면에 `샘플`을 표시합니다. 빌드 시점의 한국 날짜를 기준으로 `draft: true`와 미래 날짜의 글은 공개 목록 및 상세에서 제외됩니다.
+
+YAML과 Zod로 frontmatter를 읽고 검증하며, React Markdown으로 HTML 입력을 제외한 본문을 렌더링합니다. 한글 글꼴은 Pretendard 패키지에서 직접 제공합니다. 콘텐츠 테스트는 `pnpm test`로 실행합니다.
 
 ## Learn More
 
