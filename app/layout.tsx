@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { InputInteractions } from "./input-interactions";
+import { ThemeToggle } from "./theme-toggle";
+import { initializeThemeScript } from "./theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,8 +15,14 @@ const githubUrl = "https://github.com/psh9408p";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeThemeScript }} />
+      </head>
       <body>
+        <div className="theme-atmosphere" aria-hidden="true">
+          <span /><span /><span /><span /><span />
+        </div>
         <InputInteractions />
         <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
         <header className="site-header">
@@ -26,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/#projects">Projects</Link>
               <Link href="/#about">About</Link>
             </nav>
-            <a className="github-link" href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+            <div className="header-actions">
+              <a className="github-link" href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         {children}
