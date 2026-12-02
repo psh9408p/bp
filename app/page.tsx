@@ -10,12 +10,14 @@ const previewProjects = [
     description: "프롬프트와 응답을 버전별로 기록하고 비교하는 작업 공간.",
     tags: ["React", "AI SDK"],
     icon: "⌘",
+    cover: "/covers/prompt-notebook.png",
   },
   {
     title: "Reading Queue",
     description: "읽을 기술 문서와 짧은 메모를 한곳에 모으는 북마크 도구.",
     tags: ["Next.js", "TypeScript"],
     icon: "▤",
+    cover: "/covers/reading-queue.png",
   },
 ];
 

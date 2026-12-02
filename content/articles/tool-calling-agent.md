@@ -4,6 +4,7 @@ description: 모델의 도구 선택부터 실행 결과를 다시 전달하는 
 date: 2026-12-02
 category: ai
 tags: [Tool Calling, AI SDK]
+cover: /covers/tool-calling-flow.png
 preview: true
 ---
 
