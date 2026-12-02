@@ -6,6 +6,9 @@ import Markdown, { defaultUrlTransform } from "react-markdown";
 import { getPublicArticles } from "@/lib/content";
 import { formatDate, getCategoryLabel } from "../../article-data";
 
+// Resolve the article before sending a response so unknown slugs return HTTP 404.
+export const instant = false;
+
 export function generateStaticParams() {
   const articles = getPublicArticles();
   return articles.length ? articles.map(({ slug }) => ({ slug })) : [{ slug: "__empty" }];
