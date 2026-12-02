@@ -13,7 +13,10 @@ type Project = {
 function measureProjectCover(card: HTMLLIElement) {
   const text = card.querySelectorAll(".project-content > h3, .project-content > p, .project-content .tag");
   const width = Math.floor(card.getBoundingClientRect().right - getRightmostTextEdge(text) - 6);
-  return width >= 128 ? { width: Math.min(256, width) } : { width: 176, compact: true };
+  const minimumWidth = 224;
+  return width >= minimumWidth
+    ? { width: Math.min(256, width) }
+    : { width: minimumWidth, compact: true };
 }
 
 export function ProjectItem({ project }: { project: Project }) {
