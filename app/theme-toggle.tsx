@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { type MouseEvent, useSyncExternalStore } from "react";
 import { themeStorageKey } from "./theme";
 
 function subscribe(onChange: () => void) {
@@ -16,13 +16,38 @@ function isDarkTheme() {
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDarkTheme, () => false);
 
-  function toggleTheme() {
-    const nextTheme = isDarkTheme() ? "light" : "dark";
+  function applyTheme(nextTheme: "dark" | "light") {
     document.documentElement.dataset.theme = nextTheme;
     try {
       localStorage.setItem(themeStorageKey, nextTheme);
     } catch {
       // The theme still applies for the current page when storage is unavailable.
+    }
+  }
+
+  async function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+    const root = document.documentElement;
+    if (root.hasAttribute("data-theme-reveal")) return;
+
+    const nextTheme = isDarkTheme() ? "light" : "dark";
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme(nextTheme);
+      return;
+    }
+
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = button.left + button.width / 2;
+    const y = button.top + button.height / 2;
+    const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    const properties = { "--reveal-x": x, "--reveal-y": y, "--reveal-radius": radius };
+    for (const [name, value] of Object.entries(properties)) root.style.setProperty(name, `${value}px`);
+    root.setAttribute("data-theme-reveal", "");
+
+    try {
+      await document.startViewTransition(() => applyTheme(nextTheme)).finished;
+    } finally {
+      root.removeAttribute("data-theme-reveal");
+      for (const name of Object.keys(properties)) root.style.removeProperty(name);
     }
   }
 

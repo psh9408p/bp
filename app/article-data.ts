@@ -8,7 +8,7 @@ const categoryLabels = {
 } satisfies Record<Category, string>;
 
 export const categoryFilters = [
-  { value: "all", label: "All" },
+  { value: "all", label: "전체" },
   ...Object.entries(categoryLabels).map(([value, label]) => ({ value, label })),
 ];
 

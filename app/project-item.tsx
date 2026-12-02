@@ -1,38 +1,36 @@
 "use client";
 
-import { getRightmostTextEdge, useFloatingCover } from "./floating-cover";
+import Image from "next/image";
+import { useId, useRef } from "react";
+import { useFloatingCover } from "./floating-cover";
 
 type Project = {
   title: string;
   description: string;
-  tags: string[];
-  icon: string;
   cover?: string;
 };
 
-function measureProjectCover(card: HTMLLIElement) {
-  const text = card.querySelectorAll(".project-content > h3, .project-content > p, .project-content .tag");
-  const width = Math.floor(card.getBoundingClientRect().right - getRightmostTextEdge(text) - 6);
-  const minimumWidth = 224;
-  return width >= minimumWidth
-    ? { width: Math.min(256, width) }
-    : { width: minimumWidth, compact: true };
-}
-
 export function ProjectItem({ project }: { project: Project }) {
-  const { triggerProps, cover } = useFloatingCover(project.cover, "project-cover", measureProjectCover);
+  const { triggerProps, cover } = useFloatingCover<HTMLLIElement>(project.cover);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   return (
-    <li className="project-item" tabIndex={project.cover ? 0 : undefined} {...triggerProps}>
-      <span className="project-icon" aria-hidden="true">{project.icon}</span>
-      <div className="project-content">
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <ul className="tags" aria-label="사용 기술">
-          {project.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
-        </ul>
-      </div>
+    <li className="project-item" {...triggerProps}>
+      <h3 data-cover-title data-cover-text>
+        {project.cover ? <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>{project.title}</button> : project.title}
+      </h3>
+      <p data-cover-text>{project.description}</p>
       {cover}
+      {project.cover && (
+        <dialog className="project-preview" ref={dialog} aria-labelledby={titleId}>
+          <header>
+            <div><p>프로젝트 미리보기</p><h2 id={titleId}>{project.title}</h2></div>
+            <form method="dialog"><button type="submit" autoFocus>닫기</button></form>
+          </header>
+          <Image src={project.cover} width={512} height={320} alt={`${project.title} 화면 예시`} />
+        </dialog>
+      )}
     </li>
   );
 }

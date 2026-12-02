@@ -4,64 +4,55 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import type { ArticleSummary } from "@/lib/content";
-import { categoryFilters, formatDate, getCategoryLabel, selectArticles } from "./article-data";
-import { getRightmostTextEdge, useFloatingCover } from "./floating-cover";
-
-function measureArticleCover(row: HTMLAnchorElement) {
-  const metadata = row.querySelector(".row-meta");
-  const content = row.querySelector(".row-content");
-  if (!metadata || !content) return null;
-
-  const compactPlacement = { width: 176, compact: true };
-  const metadataBounds = metadata.getBoundingClientRect();
-  if (metadataBounds.top >= content.getBoundingClientRect().bottom) return compactPlacement;
-
-  const item = row.parentElement;
-  const text = [
-    ...content.children,
-    item?.previousElementSibling?.querySelector("h3"),
-    item?.nextElementSibling?.querySelector("h3"),
-  ];
-  // Leave room on both sides for the rotated thumbnail and its shadow.
-  const width = Math.floor(metadataBounds.left - getRightmostTextEdge(text) - 32);
-  return width >= 200 ? { width: Math.min(288, width) } : compactPlacement;
-}
+import { categoryFilters, getCategoryLabel, selectArticles } from "./article-data";
+import { useFloatingCover } from "./floating-cover";
 
 function ArticleRow({ article }: { article: ArticleSummary }) {
-  const { triggerProps, cover } = useFloatingCover(article.cover, "row-cover", measureArticleCover);
+  const { triggerProps, cover } = useFloatingCover<HTMLAnchorElement>(article.cover);
+  const [, month, day] = article.publishedAt.split("-");
 
   return (
     <li>
       <Link className="article-row" href={`/articles/${article.slug}`} {...triggerProps}>
-        <div className="row-content">
-          <h3>{article.title}{article.preview && <> <span className="preview-label">샘플</span></>}</h3>
-          <p>{article.description}</p>
-        </div>
-        <div className="row-tags">
-          <span className="tag">{getCategoryLabel(article.category)}</span>
-          {article.tags[0] && <span className="tag">{article.tags[0]}</span>}
-        </div>
         <div className="row-meta">
-          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-          <span className="row-arrow" aria-hidden="true">↗</span>
+          <time data-cover-text dateTime={article.publishedAt}>{month}.{day}.</time>
+          <span className="row-category" data-cover-text>{getCategoryLabel(article.category)}</span>
         </div>
+        <h3 data-cover-title data-cover-text>{article.title}{article.preview && <span className="preview-label">샘플</span>}</h3>
         {cover}
       </Link>
     </li>
   );
 }
 
-export function ArticleRows({ articles }: { articles: ArticleSummary[] }) {
-  if (articles.length === 0) {
-    return <p className="empty-state" role="status">이 카테고리에 표시할 글이 없습니다.</p>;
+export function ArticleResults({ title, articles }: { title: string; articles: ArticleSummary[] }) {
+  const months = new Map<string, ArticleSummary[]>();
+
+  for (const article of articles) {
+    const month = article.publishedAt.slice(0, 7);
+    const group = months.get(month);
+    if (group) group.push(article);
+    else months.set(month, [article]);
   }
 
   return (
-    <ul className="article-list" aria-label="글 목록">
-      {articles.map((article) => (
-        <ArticleRow key={`${article.slug}:${article.cover ?? ""}`} article={article} />
+    <>
+      <header className="archive-heading">
+        <h1 id="articles-heading" data-cover-text>{title}</h1>
+        <p aria-live="polite" data-cover-text>글 {articles.length}개</p>
+      </header>
+      {articles.length === 0 && <p className="empty-state">이 카테고리에 표시할 글이 없습니다.</p>}
+      {[...months].map(([key, entries]) => (
+        <section className="archive-month" key={key} aria-labelledby={`month-${key}`}>
+          <h2 id={`month-${key}`} data-cover-text>{key.slice(0, 4)}년 {Number(key.slice(5))}월</h2>
+          <ul className="article-list">
+            {entries.map((article) => (
+              <ArticleRow key={`${article.slug}:${article.cover ?? ""}`} article={article} />
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </>
   );
 }
 
@@ -74,7 +65,7 @@ function readCategory() {
   return new URLSearchParams(window.location.search).get("category");
 }
 
-export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
+export function ArticleList({ title, articles }: { title: string; articles: ArticleSummary[] }) {
   const searchParams = useSearchParams();
   // Native fragment links can create history entries outside the Next.js router.
   const category = useSyncExternalStore(subscribeToHistory, readCategory, () => searchParams.get("category"));
@@ -107,7 +98,7 @@ export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
           </button>
         ))}
       </div>
-      <ArticleRows articles={selection.articles} />
+      <ArticleResults title={title} articles={selection.articles} />
     </>
   );
 }
