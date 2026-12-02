@@ -28,50 +28,50 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 
 ```css
 :root {
-  color-scheme: light;
-  --background: #fafaf9;
-  --surface: #ffffff;
-  --foreground: #171717;
-  --muted: #62666e;
-  --border: #e4e4e7;
-  --surface-hover: #f0f1f3;
-  --accent: #3454d1;
-  --accent-soft: #edf0ff;
-  --tag-bg: #f4f4f5;
-  --tag-text: #52525b;
-  --focus: #3454d1;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-pill: 999px;
-  --content-max: 1160px;
-  --article-max: 740px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-  --transition-fast: 140ms;
-  --transition-normal: 180ms;
-  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+    color-scheme: light;
+    --background: #fafaf9;
+    --surface: #ffffff;
+    --foreground: #171717;
+    --muted: #62666e;
+    --border: #e4e4e7;
+    --surface-hover: #f0f1f3;
+    --accent: #3454d1;
+    --accent-soft: #edf0ff;
+    --tag-bg: #f4f4f5;
+    --tag-text: #52525b;
+    --focus: #3454d1;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-pill: 999px;
+    --content-max: 1160px;
+    --article-max: 740px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --transition-fast: 140ms;
+    --transition-normal: 180ms;
+    --ease-ui: cubic-bezier(0.2, 0, 0, 1);
 }
 /* Optional: only when a theme toggle is implemented. */
 [data-theme="dark"] {
-  color-scheme: dark;
-  --background: #171717;
-  --surface: #1e1e1e;
-  --foreground: #ededed;
-  --muted: #a1a1aa;
-  --border: #36363a;
-  --surface-hover: #252529;
-  --accent: #9aaaff;
-  --accent-soft: #282e49;
-  --tag-bg: #262629;
-  --tag-text: #c4c4cc;
-  --focus: #9aaaff;
+    color-scheme: dark;
+    --background: #171717;
+    --surface: #1e1e1e;
+    --foreground: #ededed;
+    --muted: #a1a1aa;
+    --border: #36363a;
+    --surface-hover: #252529;
+    --accent: #9aaaff;
+    --accent-soft: #282e49;
+    --tag-bg: #262629;
+    --tag-text: #c4c4cc;
+    --focus: #9aaaff;
 }
 ```
 
@@ -82,17 +82,17 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 
 ## 4. Typography
 
-| 역할 | 크기 / 줄 높이 | 굵기 |
-| --- | --- | --- |
-| 브랜드 | 18px / 1.3 | 600 |
-| 홈 소개 제목 | 32px / 1.35 (모바일 26px) | 650–700 |
-| 페이지 제목 | 30px / 1.4 | 650–700 |
-| 섹션 제목 | 22px / 1.4 | 600 |
-| 글 목록 제목 | 17px / 1.5 | 600 |
-| 목록 설명 | 14px / 1.65 | 400 |
-| 글 본문 | 17px / 1.8 (모바일 16px) | 400 |
-| 날짜 / 태그 / 메타 | 12–13px / 1.5 | 400–500 |
-| 코드 | 13–14px / 1.65 | 400 |
+| 역할               | 크기 / 줄 높이            | 굵기    |
+| ------------------ | ------------------------- | ------- |
+| 브랜드             | 18px / 1.3                | 600     |
+| 홈 소개 제목       | 32px / 1.35 (모바일 26px) | 650–700 |
+| 페이지 제목        | 30px / 1.4                | 650–700 |
+| 섹션 제목          | 22px / 1.4                | 600     |
+| 글 목록 제목       | 17px / 1.5                | 600     |
+| 목록 설명          | 14px / 1.65               | 400     |
+| 글 본문            | 17px / 1.8 (모바일 16px)  | 400     |
+| 날짜 / 태그 / 메타 | 12–13px / 1.5             | 400–500 |
+| 코드               | 13–14px / 1.65            | 400     |
 
 - UI 및 본문: Geist, Pretendard, system-ui, sans-serif. 한글은 Pretendard를 사용한다. 기존 프로젝트에 이미 적절한 폰트가 있다면 유지한다.
 - 코드: JetBrains Mono 또는 기존 monospace 폰트.
@@ -114,15 +114,15 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 
 라우팅은 예시이며 기존 라우터와 콘텐츠 모델에 맞춰 조정한다.
 
-| Route | Purpose |
-| --- | --- |
-| `/` | 홈: 소개, 최근 글, 대표 프로젝트 |
-| `/articles` | 기술 소개, 분석, 실험 글 목록 및 필터 |
-| `/articles/[slug]` | 글 상세 |
-| `/experiments` | 직접 구현한 실험 글 모음(Articles의 필터 뷰로 재사용 가능) |
-| `/projects` | 프론트엔드 및 AI 프로젝트 목록 |
-| `/projects/[slug]` | 프로젝트 상세 / case study |
-| `/about` | 개발자 소개, 경력, 연락처, GitHub |
+| Route              | Purpose                                                    |
+| ------------------ | ---------------------------------------------------------- |
+| `/`                | 홈: 소개, 최근 글, 대표 프로젝트                           |
+| `/articles`        | 기술 소개, 분석, 실험 글 목록 및 필터                      |
+| `/articles/[slug]` | 글 상세                                                    |
+| `/experiments`     | 직접 구현한 실험 글 모음(Articles의 필터 뷰로 재사용 가능) |
+| `/projects`        | 프론트엔드 및 AI 프로젝트 목록                             |
+| `/projects/[slug]` | 프로젝트 상세 / case study                                 |
+| `/about`           | 개발자 소개, 경력, 연락처, GitHub                          |
 
 카테고리와 태그를 구분한다. 카테고리는 글의 주요 성격(AI, Frontend, Experiment, Note 등), 태그는 RAG, Tool Calling, React, Next.js 등 구체 기술을 나타낸다. 실제 콘텐츠 모델에 맞게 확정한다.
 
@@ -192,48 +192,69 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 
 ## 9. Components and interactions
 
-| Component | Default | Interaction |
-| --- | --- | --- |
-| Header / NavLink | 텍스트 중심 | hover 색/밑줄, active 상태, aria-current |
-| FilterChip | 중성색 pill, 12–13px | hover 배경 변화, selected accent, aria-pressed |
-| Tag | 작은 중성색 라벨 | 필터나 링크인 경우만 hover 및 클릭 제공 |
-| ArticleRow | 제목·요약·태그·날짜 | hover 시 옅은 배경과 제목 강조, 화살표 1–2px 이동, 선택적 플로팅 썸네일 |
-| ProjectItem | 이미지/아이콘·제목·설명·기술 태그 | hover 시 border 또는 링크 강조, 큰 이동 없음 |
-| IconButton | 16–18px 선형 아이콘 | hover 배경, focus ring, 접근 가능한 이름 |
-| TextLink | 텍스트/작은 화살표 | 밑줄 또는 색 변화 |
-| CodeBlock | 중성 배경, monospace | 복사 버튼, 성공/실패 피드백 |
-| TableOfContents | 작은 텍스트 목록 | 현재 섹션 강조, 앵커 이동 |
+| Component        | Default                           | Interaction                                                             |
+| ---------------- | --------------------------------- | ----------------------------------------------------------------------- |
+| Header / NavLink | 텍스트 중심                       | hover 색/밑줄, active 상태, aria-current                                |
+| FilterChip       | 중성색 pill, 12–13px              | hover 배경 변화, selected accent, aria-pressed                          |
+| Tag              | 작은 중성색 라벨                  | 필터나 링크인 경우만 hover 및 클릭 제공                                 |
+| ArticleRow       | 제목·요약·태그·날짜               | hover 시 옅은 배경과 제목 강조, 화살표 1–2px 이동, 선택적 플로팅 썸네일 |
+| ProjectItem      | 이미지/아이콘·제목·설명·기술 태그 | hover 시 border 또는 링크 강조, 큰 이동 없음                            |
+| IconButton       | 16–18px 선형 아이콘               | hover 배경, focus ring, 접근 가능한 이름                                |
+| TextLink         | 텍스트/작은 화살표                | 밑줄 또는 색 변화                                                       |
+| CodeBlock        | 중성 배경, monospace              | 복사 버튼, 성공/실패 피드백                                             |
+| TableOfContents  | 작은 텍스트 목록                  | 현재 섹션 강조, 앵커 이동                                               |
 
 아이콘은 기존 아이콘 시스템을 우선 사용하고, 없다면 Lucide 등 하나의 선형 아이콘 세트를 채택한다. 장식용 아이콘은 aria-hidden 처리한다. 태그의 시각적 높이는 24–28px 정도로 하되 상호작용 영역은 최소 24px, 모바일에서는 가능하면 44px 이상 확보한다.
 
 ```css
 .article-row {
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-fast) var(--ease-ui);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast) var(--ease-ui);
 }
-.article-row:hover, .article-row:focus-within {
-  background-color: var(--surface-hover);
+.article-row:has(:focus-visible),
+.article-row:focus-visible {
+    background-color: var(--surface-hover);
 }
 .article-row .row-arrow {
-  opacity: 0.7;
-  transition: transform var(--transition-fast) var(--ease-ui),
-              opacity var(--transition-fast) var(--ease-ui);
+    opacity: 0.7;
+    transition:
+        transform var(--transition-fast) var(--ease-ui),
+        opacity var(--transition-fast) var(--ease-ui);
 }
-.article-row:hover .row-arrow, .article-row:focus-within .row-arrow {
-  transform: translate(2px, -1px);
-  opacity: 1;
+.article-row:has(:focus-visible) .row-arrow,
+.article-row:focus-visible .row-arrow {
+    transform: translate(2px, -1px);
+    opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+    .article-row:hover {
+        background-color: var(--surface-hover);
+    }
+    .article-row:hover .row-arrow {
+        transform: translate(2px, -1px);
+        opacity: 1;
+    }
+}
+@media (hover: none), (pointer: coarse) {
+    .article-row:active {
+        background-color: var(--surface-hover);
+    }
 }
 :where(a, button, input):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-  .article-row .row-arrow { transform: none !important; }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .article-row .row-arrow {
+        transform: none !important;
+    }
 }
 ```
 
@@ -242,11 +263,22 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 - 상태 변화만 애니메이션화한다. 120–180ms 정도의 짧은 전환을 기본으로 하고 `transition: all`은 사용하지 않는다.
 - 이미지 시안의 hover 상태는 구현 가이드이며 실제 동작은 코드로 구현한다.
 
+### Input-aware interactions — Desktop / Mobile
+
+- 화면 너비는 레이아웃에만 사용하고, 호버 활성화는 입력 장치 특성으로 판단한다. 모든 컴포넌트의 장식용 `:hover` 스타일은 `@media (hover: hover) and (pointer: fine)` 내부에 정의한다.
+- 데스크톱에서는 링크 강조, 배경 변화, 작은 화살표 이동, 플로팅 썸네일 등 기존의 절제된 인터랙션을 유지한다.
+- 터치 환경에서는 호버 효과와 플로팅 썸네일을 비활성화한다. 게시글은 첫 탭으로 바로 이동하며, 미리보기용 첫 탭이나 길게 누르기를 강제하지 않는다. 텍스트 중심 목록을 유지한다.
+- 터치 피드백은 필요한 요소에만 `:active`로 짧은 배경색 또는 불투명도 변화를 제공한다. 과도한 확대·축소와 레이아웃 이동은 피한다. 선택 상태와 현재 페이지 표시는 입력 장치와 무관하게 유지한다.
+- 링크, 복사 버튼, 필터 등 핵심 기능은 호버 없이도 발견하고 사용할 수 있어야 한다. 필요한 툴팁은 터치와 키보드로도 열고 닫을 수 있게 한다.
+- 키보드 `:focus-visible`은 포인터 미디어 쿼리 밖에서 유지한다. 썸네일 같은 보조 미리보기는 공간이 충분한 호버 가능 환경에서 키보드 포커스로도 제공한다. 터치 대상은 가능하면 44×44px 이상 확보한다.
+- 태블릿 및 하이브리드 기기에서도 입력 장치 특성을 기준으로 처리한다. 별도의 모바일 판별 JS나 애니메이션 라이브러리를 추가하지 않는다. `prefers-reduced-motion`에서는 불필요한 움직임을 제거한다.
+- 검증: 마우스 진입·이탈, 터치 후 sticky hover 방지, 첫 탭 링크 이동, 키보드 포커스, 터치 대상 크기, 하이브리드 입력, reduced-motion을 확인한다.
+
 ### ArticleRow — Floating thumbnail
 
 - 홈의 최근 글과 Articles 목록에 적용한다. 기본 상태에서는 썸네일을 숨기고 기존 텍스트 중심 목록을 유지한다.
 - 마우스가 글 행에 진입하면 해당 글 오른쪽에 플로팅 썸네일을 표시하고, 벗어나면 숨긴다. 행 기준으로 위치를 고정하며 커서를 추적하지 않는다.
-- 썸네일은 레이아웃 공간을 차지하지 않도록 absolute 배치하고, 제목·날짜·링크를 가리지 않도록 위치를 조정한다. 좁은 마우스 창에서 행 오른쪽 공간이 부족하면 행 위쪽에 축소된 썸네일을 표시한다.
+- 썸네일은 레이아웃 공간을 차지하지 않도록 absolute 배치하고, 제목·날짜·링크를 가리지 않도록 위치를 조정한다. 공간이 부족하면 표시하지 않는다.
 - 16:10 비율, 너비 200–260px을 권장한다. opacity 0→1, scale 0.96→1, 약간의 이동과 -2~3도 회전을 조합해 200–250ms 동안 부드럽게 등장시킨다. 기존 테마 토큰과 작은 모서리, 절제된 그림자를 사용한다.
 - 기존 선택 필드 `cover`를 재사용한다. 글의 기술 다이어그램, 코드 예시, 실제 실행 화면 등 내용과 관련된 이미지만 사용하며, 이미지가 없거나 로딩에 실패하면 기존 목록만 표시한다. 자동 생성 썸네일은 필수가 아니다.
 - CSS Transition을 우선하고 별도 애니메이션 라이브러리를 추가하지 않는다. 이미지는 적절한 크기로 최적화하고 목록 전체의 이미지 선로딩은 피한다.
@@ -279,6 +311,7 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 - [ ] 세리프 폰트, 거대한 Hero, 장식용 썸네일이 없다.
 - [ ] 제목, 요약, 날짜, 태그의 시각적 위계가 명확하다.
 - [ ] 홈과 글 목록은 이미지 없이도 완성도 높게 표시된다.
+- [ ] 호버는 정밀 포인터의 호버 가능 환경에만 적용되며 터치에서는 sticky hover 없이 첫 탭 이동과 짧은 피드백이 동작한다. 키보드 포커스와 선택 상태는 유지된다.
 - [ ] 플로팅 썸네일은 호버/키보드 포커스에서만 표시되고 목록 이동이나 제목 가림이 없으며, 터치 및 이미지 없는 글에서도 정상 탐색된다.
 - [ ] 프로젝트 영역은 글 목록보다 작은 비중으로 자연스럽게 배치된다.
 - [ ] 태그·링크·아이콘의 인터랙션이 과하지 않고 일관된다.
@@ -299,7 +332,6 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 6. 반응형, 접근성, 콘텐츠 예외 상황 검증.
 
 기술 스택 및 구현 범위가 아직 확정되지 않았다면 현재 요청에 필요한 페이지부터 진행하고 별도의 프레임워크 마이그레이션이나 기능 확장을 임의로 수행하지 않는다.
-
 
 ## 14. Interactive Content — Future scope
 
