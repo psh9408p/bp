@@ -10,7 +10,7 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 - GitHub, Vercel
 
 ## MVP 범위
-- 메인 페이지, 글 목록 및 상세, 프로젝트 목록, 소개 페이지
+- 메인 페이지, 글 목록 및 상세, 프로젝트 예시 목록 및 상세
 - Markdown 파일을 읽어 글 목록과 상세 페이지를 렌더링
 - DESIGN.md의 Ultra Minimal 디자인 및 반응형 UI
 - 기본 페이지 제목/설명 메타데이터
@@ -40,6 +40,8 @@ ARCHITECTURE.md
 
 ## 콘텐츠
 Markdown frontmatter의 최소 필드: title, description, date, tags. URL slug는 파일명으로 정한다. AI 자동 생성 글은 실행 가능한 MDX나 raw HTML로 처리하지 않는다. 초안은 공개 content 디렉터리 밖에 둔다.
+
+프로젝트 예시의 제목, 설명, 본문, 화면 이미지는 `lib/projects.ts`에서 관리한다. 홈 목록과 `/projects/[slug]`의 정적 상세 페이지에서 같은 데이터를 사용한다.
 
 ## 실행 및 배포
 Markdown → Next.js 빌드 시 정적 페이지 생성 → Vercel.
