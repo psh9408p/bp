@@ -24,22 +24,23 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 
 ## 3. Visual tokens
 
-기본 테마는 Light. 마지막 시안의 밝은 무채색과 작은 블루 포인트를 바탕으로 아래 값을 제안한다. 브랜드 이름과 최종 포인트 컬러는 변경 가능하며, 다크 모드는 선택 구현이다.
+기본 테마는 라이트 모드다. 라이트 모드의 맑은 낮하늘은 연한 하늘색과 따뜻한 반사광, 차분한 파란색 포인트를 사용한다. 다크 모드는 참고 이미지의 남색 배경과 가을빛을 사용한다.
 
 ```css
 :root {
     color-scheme: light;
-    --background: #fafaf9;
-    --surface: #ffffff;
-    --foreground: #171717;
-    --muted: #62666e;
-    --border: #e4e4e7;
-    --surface-hover: #f0f1f3;
-    --accent: #3454d1;
-    --accent-soft: #edf0ff;
-    --tag-bg: #f4f4f5;
-    --tag-text: #52525b;
-    --focus: #3454d1;
+    --background: #fff8ef;
+    --background-sky: #e8f1fc;
+    --surface: #f8faff;
+    --foreground: #302d49;
+    --muted: #58516a;
+    --border: rgb(48 45 73 / 18%);
+    --surface-hover: #edf2fb;
+    --accent: #375886;
+    --accent-soft: #d5e4f8;
+    --tag-bg: #e4ebf7;
+    --tag-text: #58516a;
+    --focus: #375886;
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-pill: 999px;
@@ -58,27 +59,30 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
     --transition-normal: 180ms;
     --ease-ui: cubic-bezier(0.2, 0, 0, 1);
 }
-/* Optional: only when a theme toggle is implemented. */
 [data-theme="dark"] {
     color-scheme: dark;
-    --background: #171717;
-    --surface: #1e1e1e;
-    --foreground: #ededed;
-    --muted: #a1a1aa;
-    --border: #36363a;
-    --surface-hover: #252529;
-    --accent: #9aaaff;
-    --accent-soft: #282e49;
-    --tag-bg: #262629;
-    --tag-text: #c4c4cc;
-    --focus: #9aaaff;
+    --background: #302d49;
+    --background-sky: #3a4169;
+    --surface: #2b2741;
+    --foreground: #fcf3e1;
+    --muted: #e3d2e5;
+    --border: rgb(208 184 209 / 25%);
+    --surface-hover: #343c6c;
+    --accent: #ffdc9d;
+    --accent-soft: #343c6c;
+    --tag-bg: #2b2741;
+    --tag-text: #d0b8d1;
+    --focus: #f17b5b;
+    --theme-toggle-border: #9492c9;
 }
 ```
 
+- 라이트 모드를 기본으로 표시한다. 다크 모드는 헤더에서 선택하며, 같은 브라우저에 마지막 선택을 저장한다.
+- 라이트 모드에는 오른쪽의 따뜻한 반사광과 옅은 픽셀 빛을 사용한다. 다크 모드에는 오른쪽의 단풍빛과 정적인 픽셀 불빛을 사용한다.
 - Accent는 현재 메뉴, 선택된 필터, 링크, focus 표시 등에만 사용한다. 화면 전체에서 시각적 비중은 약 5% 이하를 목표로 한다(엄격한 픽셀 계산 기준은 아님).
 - 카테고리마다 다른 색을 부여하지 않는다. 기본 태그는 모두 중성색으로 통일한다.
 - 일반 본문과 보조 텍스트의 대비는 WCAG AA(일반 텍스트 4.5:1 이상)를 목표로 실제 조합을 검증한다.
-- 그림자, 그라데이션, 글로우, 배경 패턴을 기본 UI에 사용하지 않는다. 마지막 참고 이미지의 프로젝트 썸네일 그라데이션도 필수 요소가 아니며 제거한다.
+- 테마 배경과 플로팅 썸네일에 정의된 효과에 한해 그라데이션과 그림자를 사용한다.
 
 ## 4. Typography
 
@@ -288,7 +292,7 @@ AI 기술 소개, 직접 적용한 실험, 프론트엔드 프로젝트를 기�
 ## 10. Anti-patterns — DO NOT
 
 - AI SaaS 랜딩 페이지처럼 거대한 Hero, 과장된 마케팅 문구, CTA 묶음을 넣지 않는다.
-- 보라색/파란색 그라데이션, 네온, 글로우, 유리 질감, 과도한 그림자를 사용하지 않는다.
+- 테마에 정의한 배경 효과 외에는 네온, 글로우, 유리 질감, 과도한 그림자를 사용하지 않는다.
 - 모든 섹션과 글을 큰 둥근 카드로 감싸지 않는다.
 - 카테고리별 무지개색 태그, 과도한 배지, 의미 없는 sparkles 아이콘을 사용하지 않는다.
 - 스크롤 등장 효과, 패럴랙스, 타이핑 애니메이션, 커서 추적, 과도한 hover 확대를 사용하지 않는다.
