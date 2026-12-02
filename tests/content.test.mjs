@@ -16,6 +16,16 @@ test("Markdown frontmatter uses the filename as the slug", () => {
   assert.throws(() => parseArticle("invalid.md", "---\ntitle: Missing fields\n---\nBody"), /invalid\.md/);
 });
 
+test("article summaries preserve a local cover and omit unsupported cover URLs", () => {
+  const source = (cover) => [
+    "---", "title: Example", "description: Example description", "date: 2026-12-02",
+    "tags: []", `cover: '${cover}'`, "---", "Example body",
+  ].join("\n");
+
+  assert.equal(toArticleSummary(parseArticle("cover.md", source("/covers/sample.png"))).cover, "/covers/sample.png");
+  assert.equal(toArticleSummary(parseArticle("cover.md", source("//example.com/sample.png"))).cover, undefined);
+});
+
 test("the public list sorts by date and skips drafts and future articles", () => {
   const articles = [
     ["older", "2026-11-20", false],

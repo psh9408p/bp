@@ -9,6 +9,7 @@ const frontmatterSchema = z.object({
   date: z.iso.date(),
   category: z.enum(["ai", "frontend", "experiment", "note"]).default("note"),
   tags: z.array(z.string().trim().min(1)),
+  cover: z.string().trim().regex(/^\/(?![/\\])[^\\\s?#]+$/).optional().catch(undefined),
   draft: z.boolean().default(false),
   preview: z.boolean().default(false),
 });
@@ -22,6 +23,7 @@ export type ArticleSummary = {
   publishedAt: string;
   category: Category;
   tags: string[];
+  cover?: string;
   preview: boolean;
 };
 
@@ -67,6 +69,6 @@ export function getPublicArticles(today = process.env.BLOG_BUILD_DATE): Article[
   return filterPublicArticles(articles, today);
 }
 
-export function toArticleSummary({ slug, title, description, publishedAt, category, tags, preview }: Article): ArticleSummary {
-  return { slug, title, description, publishedAt, category, tags, preview };
+export function toArticleSummary({ slug, title, description, publishedAt, category, tags, cover, preview }: Article): ArticleSummary {
+  return { slug, title, description, publishedAt, category, tags, cover, preview };
 }
