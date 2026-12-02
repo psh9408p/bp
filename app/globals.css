@@ -71,10 +71,10 @@ body {
 }
 .theme-toggle-sun, :root[data-theme="dark"] .theme-toggle-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle-sun { display: inline; }
-.site-footer { margin-top: auto; border-top: 1px solid var(--border); }
-.footer-inner { min-height: 76px; color: var(--muted); font-size: 13px; }
+.site-footer { margin-top: auto; }
+.footer-inner { padding-block: 6px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
 .footer-inner small { font-size: inherit; }
-.footer-inner a { white-space: nowrap; }
+.footer-inner a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; white-space: nowrap; }
 
 .skip-link {
   position: fixed; z-index: 3; top: 12px; left: 12px; translate: 0 -180%;
