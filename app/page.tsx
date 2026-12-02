@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getPublicArticles, toArticleSummary } from "@/lib/content";
 import { ArticleList, ArticleRows } from "./article-list";
+import { ProjectItem } from "./project-item";
 
 const previewProjects = [
   {
@@ -45,16 +46,7 @@ export default function Home() {
         <p className="section-note">포트폴리오에 표시될 프로젝트 예시입니다.</p>
         <ul className="project-list">
           {previewProjects.map((project) => (
-            <li key={project.title} className="project-item">
-              <span className="project-icon" aria-hidden="true">{project.icon}</span>
-              <div className="project-content">
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <ul className="tags" aria-label="사용 기술">
-                  {project.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
-                </ul>
-              </div>
-            </li>
+            <ProjectItem key={project.title} project={project} />
           ))}
         </ul>
       </section>

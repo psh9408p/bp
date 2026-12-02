@@ -5,6 +5,51 @@ import { useSearchParams } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import type { ArticleSummary } from "@/lib/content";
 import { categoryFilters, formatDate, getCategoryLabel, selectArticles } from "./article-data";
+import { getRightmostTextEdge, useFloatingCover } from "./floating-cover";
+
+function measureArticleCover(row: HTMLAnchorElement) {
+  const metadata = row.querySelector(".row-meta");
+  const content = row.querySelector(".row-content");
+  if (!metadata || !content) return null;
+
+  const compactPlacement = { width: 176, compact: true };
+  const metadataBounds = metadata.getBoundingClientRect();
+  if (metadataBounds.top >= content.getBoundingClientRect().bottom) return compactPlacement;
+
+  const item = row.parentElement;
+  const text = [
+    ...content.children,
+    item?.previousElementSibling?.querySelector("h3"),
+    item?.nextElementSibling?.querySelector("h3"),
+  ];
+  // Leave room on both sides for the rotated thumbnail and its shadow.
+  const width = Math.floor(metadataBounds.left - getRightmostTextEdge(text) - 32);
+  return width >= 200 ? { width: Math.min(288, width) } : compactPlacement;
+}
+
+function ArticleRow({ article }: { article: ArticleSummary }) {
+  const { triggerProps, cover } = useFloatingCover(article.cover, "row-cover", measureArticleCover);
+
+  return (
+    <li>
+      <Link className="article-row" href={`/articles/${article.slug}`} {...triggerProps}>
+        <div className="row-content">
+          <h3>{article.title}{article.preview && <> <span className="preview-label">샘플</span></>}</h3>
+          <p>{article.description}</p>
+        </div>
+        <div className="row-tags">
+          <span className="tag">{getCategoryLabel(article.category)}</span>
+          {article.tags[0] && <span className="tag">{article.tags[0]}</span>}
+        </div>
+        <div className="row-meta">
+          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          <span className="row-arrow" aria-hidden="true">↗</span>
+        </div>
+        {cover}
+      </Link>
+    </li>
+  );
+}
 
 export function ArticleRows({ articles }: { articles: ArticleSummary[] }) {
   if (articles.length === 0) {
@@ -14,22 +59,7 @@ export function ArticleRows({ articles }: { articles: ArticleSummary[] }) {
   return (
     <ul className="article-list" aria-label="글 목록">
       {articles.map((article) => (
-        <li key={article.slug}>
-          <Link className="article-row" href={`/articles/${article.slug}`}>
-            <div className="row-content">
-              <h3>{article.title}{article.preview && <> <span className="preview-label">샘플</span></>}</h3>
-              <p>{article.description}</p>
-            </div>
-            <div className="row-tags">
-              <span className="tag">{getCategoryLabel(article.category)}</span>
-              {article.tags[0] && <span className="tag">{article.tags[0]}</span>}
-            </div>
-            <div className="row-meta">
-              <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-              <span className="row-arrow" aria-hidden="true">↗</span>
-            </div>
-          </Link>
-        </li>
+        <ArticleRow key={`${article.slug}:${article.cover ?? ""}`} article={article} />
       ))}
     </ul>
   );
