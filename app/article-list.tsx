@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { Fragment, useSyncExternalStore } from "react";
 import type { ArticleSummary } from "@/lib/content";
-import { categoryFilters, getCategoryLabel, selectArticles } from "./article-data";
+import { categoryFilters, getCategoryLabel, homeArticleLimit, paginateArticles, selectArticles } from "./article-data";
 import { useFloatingCover } from "./floating-cover";
 
 function ArticleRow({ article }: { article: ArticleSummary }) {
@@ -27,7 +27,7 @@ function ArticleRow({ article }: { article: ArticleSummary }) {
   );
 }
 
-export function ArticleResults({ title, articles }: { title: string; articles: ArticleSummary[] }) {
+export function ArticleResults({ title, articles, total = articles.length }: { title: string; articles: ArticleSummary[]; total?: number }) {
   const months = new Map<string, ArticleSummary[]>();
 
   for (const article of articles) {
@@ -41,7 +41,7 @@ export function ArticleResults({ title, articles }: { title: string; articles: A
     <>
       <header className="archive-heading" data-entrance>
         <h1 id="articles-heading" data-cover-text>{title}</h1>
-        <p aria-live="polite" data-cover-text>글 {articles.length}개</p>
+        <p aria-live="polite" data-cover-text>글 {total}개</p>
       </header>
       {articles.length === 0 && <p className="empty-state" data-entrance>이 카테고리에 표시할 글이 없습니다.</p>}
       {[...months].map(([key, entries]) => (
@@ -63,15 +63,48 @@ function subscribeToHistory(onChange: () => void) {
   return () => window.removeEventListener("popstate", onChange);
 }
 
-function readCategory() {
-  return new URLSearchParams(window.location.search).get("category");
+function readLocationQuery() {
+  return window.location.search.slice(1);
 }
 
-export function ArticleList({ title, articles }: { title: string; articles: ArticleSummary[] }) {
+function archiveHref(category: string, page: number) {
+  const query = new URLSearchParams();
+  if (category !== "all") query.set("category", category);
+  if (page > 1) query.set("page", String(page));
+  const search = query.toString();
+  return `/articles${search ? `?${search}` : ""}#articles-heading`;
+}
+
+function ArchivePagination({ category, page, pageCount }: { category: string; page: number; pageCount: number }) {
+  const numbers = [...new Set([1, page - 1, page, page + 1, pageCount])]
+    .filter((number) => number >= 1 && number <= pageCount)
+    .sort((a, b) => a - b);
+
+  return (
+    <nav className="archive-pages" aria-label="글 목록 페이지">
+      {page > 1 ? <a href={archiveHref(category, page - 1)}>← 이전</a> : <span aria-disabled="true">← 이전</span>}
+      <div className="page-numbers">
+        {numbers.map((number, index) => (
+          <Fragment key={number}>
+            {index > 0 && number - numbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
+            {page === number
+              ? <span aria-current="page" aria-label={`${number}페이지`}>{number}</span>
+              : <a href={archiveHref(category, number)} aria-label={`${number}페이지`}>{number}</a>}
+          </Fragment>
+        ))}
+      </div>
+      {page < pageCount ? <a href={archiveHref(category, page + 1)}>다음 →</a> : <span aria-disabled="true">다음 →</span>}
+    </nav>
+  );
+}
+
+export function ArticleList({ title, articles, home = false }: { title: string; articles: ArticleSummary[]; home?: boolean }) {
   const searchParams = useSearchParams();
   // Native fragment links can create history entries outside the Next.js router.
-  const category = useSyncExternalStore(subscribeToHistory, readCategory, () => searchParams.get("category"));
-  const selection = selectArticles(articles, category);
+  const query = new URLSearchParams(useSyncExternalStore(subscribeToHistory, readLocationQuery, () => searchParams.toString()));
+  const selection = selectArticles(articles, query.get("category"));
+  const pagination = home ? null : paginateArticles(selection.articles, query.get("page"));
+  const visibleArticles = pagination?.articles ?? selection.articles.slice(0, homeArticleLimit);
 
   function changeFilter(category: string) {
     if (category === selection.filter.value) return;
@@ -82,6 +115,7 @@ export function ArticleList({ title, articles }: { title: string; articles: Arti
     } else {
       url.searchParams.set("category", category);
     }
+    url.searchParams.delete("page");
     window.history.pushState(null, "", url);
   }
 
@@ -100,7 +134,15 @@ export function ArticleList({ title, articles }: { title: string; articles: Arti
           </button>
         ))}
       </div>
-      <ArticleResults title={title} articles={selection.articles} />
+      <ArticleResults title={title} articles={visibleArticles} total={home ? visibleArticles.length : selection.articles.length} />
+      {home && (
+        <div className="archive-more" data-entrance>
+          <Link href="/articles">전체 글 {articles.length}개 보기 <span aria-hidden="true">→</span></Link>
+        </div>
+      )}
+      {pagination && pagination.pageCount > 1 && (
+        <ArchivePagination category={selection.filter.value} page={pagination.page} pageCount={pagination.pageCount} />
+      )}
     </>
   );
 }
