@@ -3,6 +3,13 @@ import test from "node:test";
 import { filterPublicArticles, getPublicArticles, parseArticle, toArticleSummary } from "../lib/content.ts";
 import { paginateArticles, selectArticles } from "../app/article-data.ts";
 
+function exampleSummary(slug, category) {
+  return toArticleSummary(parseArticle(`${slug}.md`, [
+    "---", `title: ${slug}`, "description: Example description", "date: 2026-12-02",
+    `category: ${category}`, "tags: []", "---", "Example body",
+  ].join("\n")));
+}
+
 test("Markdown frontmatter uses the filename as the slug", () => {
   const article = parseArticle("example.md", [
     "---", "title: Example", "description: Example description", "date: 2026-12-02",
@@ -41,21 +48,17 @@ test("the public list sorts by date and skips drafts and future articles", () =>
 });
 
 test("category selection supports filtered, empty, and unknown categories", () => {
-  const summaries = getPublicArticles("2026-12-02").map(toArticleSummary);
+  const frontend = exampleSummary("frontend", "frontend");
+  const summaries = [frontend, exampleSummary("ai", "ai")];
   const selected = selectArticles(summaries, "frontend");
 
-  assert.ok(selected.articles.length > 0);
-  assert.ok(selected.articles.every((article) => article.category === "frontend"));
+  assert.deepEqual(selected.articles, [frontend]);
   assert.deepEqual(selectArticles(summaries, "unknown").articles, summaries);
   assert.deepEqual(selectArticles([], "experiment").articles, []);
 });
 
 test("the archive paginates in order and resolves invalid or empty page requests", () => {
-  const seed = getPublicArticles("2026-12-02").map(toArticleSummary);
-  const articles = Array.from({ length: 15 }, (_, index) => ({
-    ...seed[index % seed.length],
-    slug: `article-${index + 1}`,
-  }));
+  const articles = Array.from({ length: 15 }, (_, index) => exampleSummary(`article-${index + 1}`, "note"));
 
   assert.deepEqual(paginateArticles(articles, null), { page: 1, pageCount: 2, articles: articles.slice(0, 10) });
   assert.deepEqual(paginateArticles(articles, "2"), { page: 2, pageCount: 2, articles: articles.slice(10) });
@@ -64,4 +67,11 @@ test("the archive paginates in order and resolves invalid or empty page requests
     assert.equal(paginateArticles(articles, invalid).page, 1);
   }
   assert.deepEqual(paginateArticles([], "2"), { page: 1, pageCount: 1, articles: [] });
+});
+
+test("the thread article is public and opts into the simulator exactly once", () => {
+  const article = getPublicArticles("2026-12-03").find(({ slug }) => slug === "ai-coding-agent-threads");
+  assert.ok(article);
+  assert.equal(article.preview, false);
+  assert.equal(article.body.match(/^<!-- thread-context-simulator -->\r?$/gm)?.length, 1);
 });
