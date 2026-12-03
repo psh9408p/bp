@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { InputInteractions } from "./input-interactions";
+import { PageEntrance } from "./page-entrance";
 import { ThemeToggle } from "./theme-toggle";
 import { initializeThemeScript } from "./theme";
 import "./globals.css";
@@ -22,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <InputInteractions />
+        <Suspense fallback={null}><PageEntrance /></Suspense>
         <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
         <header className="site-header">
           <div className="shell header-inner">

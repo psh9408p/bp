@@ -9,10 +9,12 @@ export function ProjectItem({ project }: { project: Project }) {
 
   return (
     <li className="project-item" {...triggerProps}>
-      <h3 data-cover-title data-cover-text>
-        <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-      </h3>
-      <p data-cover-text>{project.description}</p>
+      <div data-entrance>
+        <h3 data-cover-title data-cover-text>
+          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+        </h3>
+        <p data-cover-text>{project.description}</p>
+      </div>
       {cover}
     </li>
   );

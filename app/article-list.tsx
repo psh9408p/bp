@@ -14,11 +14,13 @@ function ArticleRow({ article }: { article: ArticleSummary }) {
   return (
     <li>
       <Link className="article-row" href={`/articles/${article.slug}`} {...triggerProps}>
-        <div className="row-meta">
-          <time data-cover-text dateTime={article.publishedAt}>{month}.{day}.</time>
-          <span className="row-category" data-cover-text>{getCategoryLabel(article.category)}</span>
+        <div data-entrance>
+          <div className="row-meta">
+            <time data-cover-text dateTime={article.publishedAt}>{month}.{day}.</time>
+            <span className="row-category" data-cover-text>{getCategoryLabel(article.category)}</span>
+          </div>
+          <h3 data-cover-title data-cover-text>{article.title}{article.preview && <span className="preview-label">샘플</span>}</h3>
         </div>
-        <h3 data-cover-title data-cover-text>{article.title}{article.preview && <span className="preview-label">샘플</span>}</h3>
         {cover}
       </Link>
     </li>
@@ -37,14 +39,14 @@ export function ArticleResults({ title, articles }: { title: string; articles: A
 
   return (
     <>
-      <header className="archive-heading">
+      <header className="archive-heading" data-entrance>
         <h1 id="articles-heading" data-cover-text>{title}</h1>
         <p aria-live="polite" data-cover-text>글 {articles.length}개</p>
       </header>
-      {articles.length === 0 && <p className="empty-state">이 카테고리에 표시할 글이 없습니다.</p>}
+      {articles.length === 0 && <p className="empty-state" data-entrance>이 카테고리에 표시할 글이 없습니다.</p>}
       {[...months].map(([key, entries]) => (
         <section className="archive-month" key={key} aria-labelledby={`month-${key}`}>
-          <h2 id={`month-${key}`} data-cover-text>{key.slice(0, 4)}년 {Number(key.slice(5))}월</h2>
+          <h2 id={`month-${key}`} data-cover-text data-entrance>{key.slice(0, 4)}년 {Number(key.slice(5))}월</h2>
           <ul className="article-list">
             {entries.map((article) => (
               <ArticleRow key={`${article.slug}:${article.cover ?? ""}`} article={article} />
@@ -85,7 +87,7 @@ export function ArticleList({ title, articles }: { title: string; articles: Arti
 
   return (
     <>
-      <div className="filters" role="group" aria-label="글 카테고리">
+      <div className="filters" role="group" aria-label="글 카테고리" data-entrance>
         {categoryFilters.map(({ value, label }) => (
           <button
             key={value}

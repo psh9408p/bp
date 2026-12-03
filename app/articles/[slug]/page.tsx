@@ -34,12 +34,12 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
   return (
     <main id="main-content" className="shell article-page" tabIndex={-1}>
       <article>
-        <Link href="/articles" className="text-link back-link"><span aria-hidden="true">←</span> 글 목록</Link>
+        <Link href="/articles" className="text-link back-link" data-entrance><span aria-hidden="true">←</span> 글 목록</Link>
         <header className="article-header">
-          <span className="tag">{getCategoryLabel(article.category)}</span>
-          <h1>{article.title}</h1>
-          <p className="article-description">{article.description}</p>
-          <div className="article-meta">
+          <span className="tag" data-entrance>{getCategoryLabel(article.category)}</span>
+          <h1 data-entrance>{article.title}</h1>
+          <p className="article-description" data-entrance>{article.description}</p>
+          <div className="article-meta" data-entrance>
             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
             {article.preview && <span>샘플 글</span>}
           </div>
@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
             {article.body}
           </Markdown>
         </div>
-        <ul className="tags article-tags" aria-label="글 태그">
+        <ul className="tags article-tags" aria-label="글 태그" data-entrance>
           {article.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
         </ul>
       </article>

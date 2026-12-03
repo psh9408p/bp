@@ -15,11 +15,11 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <main id="main-content" className="shell article-page" tabIndex={-1}>
       <article>
-        <Link href="/#projects" className="back-link text-link"><span aria-hidden="true">←</span> 프로젝트 목록</Link>
+        <Link href="/#projects" className="back-link text-link" data-entrance><span aria-hidden="true">←</span> 프로젝트 목록</Link>
         <header className="article-header">
-          <span className="tag">포트폴리오 예시</span>
-          <h1>{project.title}</h1>
-          <p className="article-description">{project.description}</p>
+          <span className="tag" data-entrance>포트폴리오 예시</span>
+          <h1 data-entrance>{project.title}</h1>
+          <p className="article-description" data-entrance>{project.description}</p>
         </header>
         <div className="article-body">
           <p>{project.overview}</p>

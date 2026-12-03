@@ -16,7 +16,7 @@ export default function Home() {
       </section>
 
       <section id="projects" aria-labelledby="projects-heading">
-        <div className="section-heading">
+        <div className="section-heading" data-entrance>
           <h2 id="projects-heading" data-cover-text>프로젝트</h2>
           <p className="section-note" data-cover-text>포트폴리오 표시 예시</p>
         </div>
