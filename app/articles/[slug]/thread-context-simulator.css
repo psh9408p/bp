@@ -4,66 +4,79 @@
   padding-block: var(--space-4);
   border-block: 1px solid var(--border);
   font-size: 15px;
-  line-height: 1.5;
-}
-
-.thread-context-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--space-4);
+  line-height: 1.6;
 }
 
 .thread-context-field {
   display: grid;
   gap: var(--space-1);
-  min-width: 0;
+  width: min(100%, 320px);
   font-weight: 550;
 }
 
 .thread-context-field select,
-.thread-context-field input {
-  width: 100%;
+.thread-context-simulator button {
   min-height: 44px;
-  accent-color: var(--accent);
-}
-
-.thread-context-field select {
-  padding-inline: var(--space-2);
+  max-width: 100%;
+  padding-inline: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--foreground);
-  font-size: 16px;
 }
 
-.thread-context-field :is(select, input):focus-visible {
+.thread-context-field select { width: 100%; font-size: 16px; }
+.thread-context-simulator button { font-weight: 600; text-align: start; }
+.thread-context-simulator button[aria-disabled="true"] { color: var(--muted); }
+.thread-context-simulator :is(button, select):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
+.thread-context-request {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-hover);
+  border-inline-start: 2px solid var(--accent);
+}
+
+.thread-context-request button:not([aria-disabled="true"]) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .thread-context-results {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--space-5);
 }
 
-.thread-context-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  font-variant-numeric: tabular-nums;
+.thread-context-option {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-block-start: var(--space-2);
+  border-block-start: 2px solid var(--border);
 }
 
-.thread-context-track {
-  display: flex;
-  height: 8px;
-  overflow: hidden;
-  margin-block: var(--space-2);
-  border-radius: 999px;
-  background: var(--tag-bg);
+.thread-context-option:last-child { border-color: var(--accent); }
+.thread-context-option h4 { font-size: 16px; font-weight: 650; }
+.thread-context-label { color: var(--muted); font-size: 13px; }
+
+.thread-context-history,
+.thread-context-message,
+.thread-context-handoff {
+  display: grid;
+  gap: var(--space-1);
 }
 
-.thread-context-relevant { background: var(--accent); }
-.thread-context-extra { background: var(--muted); opacity: .5; }
-.thread-context-rebuild { background: var(--muted); }
-.thread-context-results p { color: var(--muted); font-size: 13px; }
+.thread-context-handoff { gap: var(--space-3); justify-items: start; }
+.thread-context-message {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
+}
+
+.thread-context-takeaway { color: var(--accent); font-weight: 550; }
+.thread-context-takeaway:empty { margin-block-start: calc(-1 * var(--space-5)); }
