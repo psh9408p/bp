@@ -9,9 +9,12 @@ import { ThemeToggle } from "./theme-toggle";
 import { initializeThemeScript } from "./theme";
 import "./globals.css";
 
+const brandIcon = "/impsh.png";
+
 export const metadata: Metadata = {
   title: { default: "impsh", template: "%s | impsh" },
   description: "AI와 프론트엔드 기술 블로그",
+  icons: { icon: { url: brandIcon, type: "image/png" } },
 };
 
 const githubUrl = "https://github.com/psh9408p";
@@ -29,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="wordmark" href="/">
-              <Image className="brand-character" src="/impsh.png" width={36} height={36} alt="" unoptimized />
+              <Image className="brand-character" src={brandIcon} width={36} height={36} alt="" unoptimized />
               impsh
             </Link>
             <ThemeToggle />
