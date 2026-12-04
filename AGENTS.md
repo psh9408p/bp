@@ -54,6 +54,18 @@ Next.js 기반 개인 기술 블로그. AI 기술 소개 및 분석, 직접 적�
 - Preview 접근 제어를 확인한다. noindex만으로 비밀을 보호할 수 없다. 민감 콘텐츠는 공개 Git 저장소에 올리지 않는다.
 - 파괴적 명령, 강제 push, 사용자 파일 삭제, 전체 리팩토링, 유료 서비스 도입, 실제 유료 API 호출/대량 생성은 명시적 허락 없이 수행하지 않는다.
 
+### Vercel 운영 일시정지 및 재개
+
+- GitHub `psh9408p/bp`의 `main`에 연결된 Vercel Hobby 프로젝트 `bp`는 공개 준비를 위해 `Pause Project`로 운영을 일시정지했다. [운영 주소](https://bp-wine-kappa.vercel.app/)가 `503 DEPLOYMENT_PAUSED`를 반환하는 것을 확인했다.
+- 운영 일시정지 중에도 GitHub에 작업을 이어갈 수 있고, Vercel 미리보기 배포는 계속 동작할 수 있다. 방문자는 운영 주소에서 블로그 콘텐츠를 볼 수 없다.
+
+운영을 재개할 때는 다음 순서를 따른다.
+
+1. 운영 공개에 대한 사용자의 명시적 승인을 받는다.
+2. Vercel의 `bp` 프로젝트에서 `Deployments`를 열어 재개 시 공개할 운영 배포의 커밋을 확인한다. 공개할 커밋과 다르면 해당 커밋의 배포 상태를 확인한 뒤 진행한다.
+3. [프로젝트 설정](https://vercel.com/pshs-projects-dccd80ab/bp/settings)에서 `Resume Service`를 누르고 `Resume`을 확인한다.
+4. 운영 주소에서 홈, `/articles`, 첫 글 상세가 정상적으로 열리고 의도한 버전이 공개됐는지 확인한다.
+
 ## Implementation workflow
 
 현재 단계에서 필요한 기능만 구현한다. 첫 작업의 기본 범위는 Phase 1 (블로그 MVP)이며 별도 요청 없이 AI 자동화까지 한 번에 구현하지 않는다.
