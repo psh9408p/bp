@@ -4,7 +4,7 @@ description: 같은 폴더에서 두 스레드가 작업할 때 변경이 섞이
 date: 2026-12-04
 category: ai
 tags: [Git, Worktree, AI 코딩 에이전트, 개발 워크플로]
-cover: /covers/git-worktree-parallel-work.webp
+cover: /covers/git-worktree-parallel-work-branching.webp
 ---
 
 [이전 글](/articles/ai-coding-agent-threads)에서는 AI 코딩 에이전트와 작업할 때 대화를 언제 나누면 좋을지 살펴봤다. 홈 화면을 다듬는 일과 검색 기능을 만드는 일은 목표가 다르니 스레드를 따로 열 수 있다. 그런데 두 작업을 동시에 진행하면, 대화를 나눴는데도 한쪽에서 수정한 코드가 다른 쪽에 나타날 수 있다.

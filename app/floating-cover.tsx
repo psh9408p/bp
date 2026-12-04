@@ -35,7 +35,14 @@ function measureCover(element: HTMLElement): CoverPlacement | null {
     const below = bounds.bottom + 8;
     const positions = element.matches(".project-item")
       ? [[beside, above], [title.left, above], [title.left - width + 92, above], [beside, middle], [beside, below], [title.left, below]]
-      : [[beside, middle], [beside, above], [beside, below]];
+      : [
+          [beside, middle],
+          [beside, above],
+          [beside, below],
+          [title.left - width - 24, middle],
+          [title.left, below],
+          [title.left, above],
+        ];
 
     for (const [x, y] of positions) {
       const left = Math.max(18, Math.min(x, clientWidth - width - 18));
