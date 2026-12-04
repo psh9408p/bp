@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { InputInteractions } from "./input-interactions";
 import { PageEntrance } from "./page-entrance";
+import { SiteFooter } from "./site-footer";
 import { ThemeToggle } from "./theme-toggle";
 import { initializeThemeScript } from "./theme";
 import "./globals.css";
@@ -20,6 +21,13 @@ export const metadata: Metadata = {
 const githubUrl = "https://github.com/psh9408p";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const footerContent = (
+    <div className="shell footer-inner">
+      <small data-cover-text>© impsh</small>
+      <a href={githubUrl} data-cover-text>GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  );
+
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
@@ -39,12 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
-        <footer className="site-footer">
-          <div className="shell footer-inner">
-            <small data-cover-text>© impsh</small>
-            <a href={githubUrl} data-cover-text>GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </footer>
+        <Suspense fallback={<footer className="site-footer">{footerContent}</footer>}>
+          <SiteFooter>{footerContent}</SiteFooter>
+        </Suspense>
       </body>
     </html>
   );

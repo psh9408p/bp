@@ -72,6 +72,7 @@ body {
 .theme-toggle-sun, :root[data-theme="dark"] .theme-toggle-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle-sun { display: inline; }
 .site-footer { margin-top: auto; }
+.site-footer--home { margin-top: 0; }
 .footer-inner { padding-block: 6px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
 .footer-inner small { font-size: inherit; }
 .footer-inner a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; white-space: nowrap; }
@@ -84,7 +85,6 @@ body {
 
 .home, .archive { padding-block: 27px 60px; }
 .home { padding-block-end: 24px; }
-.home + .site-footer { margin-top: 0; }
 .archive-heading h1 { font-size: 22px; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
 .text-link { color: var(--muted); font-size: 13px; font-weight: 550; }
 .text-link span { margin-inline: var(--space-1); }
