@@ -5,3 +5,4 @@
 | 주제·키워드 | 게시글 | 한 줄 요약 |
 | --- | --- | --- |
 | Codex, 스레드 분리, 컨텍스트 관리, 작업 전환, Git worktree | [AI 코딩 에이전트, 스레드는 언제 나누는 게 좋을까?](content/articles/ai-coding-agent-threads.md) | 작업 맥락을 이어갈 때와 새 스레드로 나눌 때의 기준을 설명하고, 병렬 작업에 쓰는 Git worktree를 후속 주제로 예고한다. |
+| Git worktree, 병렬 작업, 스레드 분리, 작업 폴더, 변경 충돌 | [스레드를 나눴는데 왜 코드가 섞일까? Git worktree로 병렬 작업하기](content/articles/git-worktree-parallel-work.md) | 두 스레드가 작업 폴더를 공유할 때 생기는 문제와 워크트리를 나누는 기준을 인터랙티브 예시로 설명한다. |

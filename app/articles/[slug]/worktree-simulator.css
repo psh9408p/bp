@@ -1,0 +1,86 @@
+.worktree-simulator {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.worktree-mode {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  width: fit-content;
+  font-weight: 550;
+}
+
+.worktree-mode input {
+  appearance: auto;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.worktree-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.worktree-steps button {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.worktree-steps button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.worktree-simulator :is(button, input):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.worktree-checkouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--space-4);
+}
+
+.worktree-checkout {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
+}
+
+.worktree-checkout-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.worktree-checkout-name span {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .worktree-checkout + .worktree-checkout {
+    animation: show-worktree 180ms ease-out;
+  }
+
+  @keyframes show-worktree {
+    from { transform: translateY(-4px); opacity: 0.6; }
+  }
+}

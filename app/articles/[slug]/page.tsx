@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { cache, type ComponentType } from "react";
 import Markdown, { defaultUrlTransform } from "react-markdown";
 import { getPublicArticles } from "@/lib/content";
 import { formatDate, getCategoryLabel } from "../../article-data";
 import { ThreadContextSimulator } from "./thread-context-simulator";
+import { WorktreeSimulator } from "./worktree-simulator";
+
+const articleSimulators = new Map<string, { marker: RegExp; Simulator: ComponentType }>([
+  ["ai-coding-agent-threads", { marker: /^<!-- thread-context-simulator -->[ \t]*\r?$/m, Simulator: ThreadContextSimulator }],
+  ["git-worktree-parallel-work", { marker: /^<!-- worktree-simulator -->[ \t]*\r?$/m, Simulator: WorktreeSimulator }],
+]);
 
 export const instant = false;
 // Only slugs selected at build time have public pages.
@@ -45,9 +51,9 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
 export default async function ArticlePage({ params }: PageProps<"/articles/[slug]">) {
   const { slug } = await params;
   const article = getArticle(slug);
-  const [intro, rest] = slug === "ai-coding-agent-threads"
-    ? article.body.split(/^<!-- thread-context-simulator -->[ \t]*\r?$/m)
-    : [article.body];
+  const interactive = articleSimulators.get(slug);
+  const [intro, rest] = interactive ? article.body.split(interactive.marker) : [article.body];
+  const Simulator = interactive?.Simulator;
 
   return (
     <main id="main-content" className="shell article-page" tabIndex={-1}>
@@ -64,7 +70,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
         </header>
         <div className="article-body">
           <ArticleMarkdown body={intro} />
-          {rest !== undefined && <><ThreadContextSimulator /><ArticleMarkdown body={rest} /></>}
+          {Simulator && rest !== undefined && <><Simulator /><ArticleMarkdown body={rest} /></>}
         </div>
         <ul className="tags article-tags" aria-label="글 태그" data-entrance>
           {article.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
