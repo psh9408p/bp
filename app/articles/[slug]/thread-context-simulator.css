@@ -27,6 +27,7 @@
 
 .thread-context-field select { width: 100%; font-size: 16px; }
 .thread-context-simulator button { font-weight: 600; text-align: start; }
+.thread-context-simulator button:not([aria-disabled="true"]) { cursor: pointer; }
 .thread-context-simulator button[aria-disabled="true"] { color: var(--muted); }
 .thread-context-simulator :is(button, select):focus-visible {
   outline: 2px solid var(--focus);
