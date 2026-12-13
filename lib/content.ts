@@ -7,6 +7,7 @@ const frontmatterSchema = z.object({
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
   date: z.iso.date(),
+  dayOrder: z.number().int().nonnegative().default(0),
   category: z.enum(["ai", "frontend", "experiment", "note"]).default("note"),
   tags: z.array(z.string().trim().min(1)),
   cover: z.string().trim().regex(/^\/(?![/\\])[^\\\s?#]+$/).optional().catch(undefined),
@@ -27,7 +28,7 @@ export type ArticleSummary = {
   preview: boolean;
 };
 
-type Article = ArticleSummary & { body: string; draft: boolean };
+type Article = ArticleSummary & { body: string; draft: boolean; dayOrder: number };
 
 const articlesDirectory = join(process.cwd(), "content", "articles");
 
@@ -56,7 +57,11 @@ export function parseArticle(filename: string, source: string): Article {
 export function filterPublicArticles(articles: Article[], today: string): Article[] {
   return articles
     .filter((article) => !article.draft && article.publishedAt <= today)
-    .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt) || first.slug.localeCompare(second.slug));
+    .sort((first, second) =>
+      second.publishedAt.localeCompare(first.publishedAt)
+      || second.dayOrder - first.dayOrder
+      || first.slug.localeCompare(second.slug),
+    );
 }
 
 export function getPublicArticles(today = process.env.BLOG_BUILD_DATE): Article[] {

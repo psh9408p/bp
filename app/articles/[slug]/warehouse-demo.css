@@ -1,0 +1,94 @@
+.warehouse {
+  border-block: 1px solid var(--border);
+  padding-block: var(--space-3) var(--space-4);
+  margin-block: var(--space-5);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: var(--space-4);
+  accent-color: var(--accent);
+}
+.warehouse :is(button, input, select) { cursor: pointer; }
+.warehouse :is(button, input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.warehouse :disabled { cursor: default; opacity: .6; }
+.warehouse :is(label, button, select) { min-height: 44px; }
+.warehouse :is(label, .warehouse-bar, .warehouse-summary, .warehouse-details) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.warehouse :is(.warehouse-bar, .warehouse-summary, .warehouse-details) {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.warehouse-bar label { cursor: pointer; }
+.warehouse-bar input { width: 17px; height: 17px; }
+.warehouse button {
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+}
+.warehouse button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface-hover);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .warehouse button:enabled:hover { color: var(--accent); background: var(--surface-hover); }
+}
+.warehouse-stage {
+  position: relative;
+  margin-block: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--tag-bg);
+  overflow: hidden;
+}
+.warehouse-stage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 63vw, 410px);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.warehouse-stage canvas:active { cursor: grabbing; }
+.warehouse-stage > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--tag-bg);
+  text-align: center;
+}
+.warehouse-summary, .warehouse-details > span { color: var(--muted); }
+.warehouse-summary strong { color: var(--accent); font-size: 17px; }
+.warehouse-camera {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  margin-block: var(--space-2);
+}
+.warehouse-camera button { background: var(--tag-bg); }
+.warehouse-range input { flex: 1; width: 0; min-width: 0; min-height: 44px; }
+.warehouse-range span { width: 5ch; text-align: right; white-space: nowrap; }
+.warehouse-details { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.warehouse select {
+  background: var(--surface);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 16px;
+}
+@media (max-width: 640px) {
+  .warehouse-camera { grid-template-columns: 1fr; gap: 0; }
+  .warehouse-camera button { justify-self: end; }
+  .warehouse-bar { row-gap: 0; }
+  .warehouse-details > span { width: 100%; }
+}

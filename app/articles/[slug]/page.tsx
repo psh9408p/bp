@@ -7,8 +7,12 @@ import { getPublicArticles } from "@/lib/content";
 import { formatDate, getCategoryLabel } from "../../article-data";
 import { ThreadContextSimulator } from "./thread-context-simulator";
 import { WorktreeSimulator } from "./worktree-simulator";
+import { WarehouseDemo } from "./warehouse-demo";
+import { WarehouseSelectionDemo } from "./warehouse-selection-demo";
 
 const articleSimulators = new Map<string, { marker: RegExp; Simulator: ComponentType }>([
+  ["warehouse-rendering", { marker: /^<!-- warehouse-demo -->[ \t]*\r?$/m, Simulator: WarehouseDemo }],
+  ["warehouse-selection", { marker: /^<!-- warehouse-selection-demo -->[ \t]*\r?$/m, Simulator: WarehouseSelectionDemo }],
   ["ai-coding-agent-threads", { marker: /^<!-- thread-context-simulator -->[ \t]*\r?$/m, Simulator: ThreadContextSimulator }],
   ["git-worktree-parallel-work", { marker: /^<!-- worktree-simulator -->[ \t]*\r?$/m, Simulator: WorktreeSimulator }],
 ]);

@@ -16,3 +16,5 @@
 | Codex, 스레드 분리, 컨텍스트 관리, 작업 전환, Git worktree | [AI 코딩 에이전트, 스레드는 언제 나누는 게 좋을까?](content/articles/ai-coding-agent-threads.md) | 작업 맥락을 이어갈 때와 새 스레드로 나눌 때의 기준을 설명하고, 병렬 작업에 쓰는 Git worktree를 후속 주제로 예고한다. |
 | Git worktree, 병렬 작업, 스레드 분리, 작업 폴더, 변경 충돌 | [스레드를 나눴는데 왜 코드가 섞일까? Git worktree로 병렬 작업하기](content/articles/git-worktree-parallel-work.md) | 두 스레드가 작업 폴더를 공유할 때 생기는 문제와 워크트리를 나누는 기준을 인터랙티브 예시로 설명한다. |
 | Next.js, React Activity, CSS 선택자, 푸터 | [Next.js App Router의 페이지 상태 보존 때문에 푸터 위치가 달라진 이유](content/articles/footer-position-on-navigation.md) | 숨겨진 이전 페이지가 인접 형제 선택자에 미치는 영향을 추적하고 현재 경로로 홈 푸터 위치를 결정한다. |
+| Three.js, WebGL, InstancedMesh, Draw Call, 메모리 | [3D 물류창고 ① 박스 36개를 그리는 데 왜 37번 호출했을까?](content/articles/warehouse-rendering.md) | 창고 뷰어에서 개별 Mesh와 인스턴싱의 호출 수를 비교하고 공유 리소스의 수명을 살펴본다. |
+| Three.js, Raycasting, React, 상품 선택, 디자인 시스템 | [3D 물류창고 ② 필터를 켰더니 선택한 박스의 번호가 바뀌었다](content/articles/warehouse-selection.md) | 인스턴스 번호를 상품 ID로 변환해 필터와 선택 상태를 동기화하고 회전·확대 컨트롤을 재사용한다. |

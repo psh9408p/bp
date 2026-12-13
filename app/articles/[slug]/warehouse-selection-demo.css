@@ -1,0 +1,39 @@
+.selection-demo .warehouse-bar > [role="group"] {
+  display: flex;
+  gap: var(--space-2);
+}
+.selection-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+}
+.selection-slot {
+  --parcel-edge: color-mix(in srgb, var(--foreground) 55%, var(--background));
+  --parcel-top: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  --parcel-front: color-mix(in srgb, var(--foreground) 17%, var(--background));
+  --parcel-side: color-mix(in srgb, var(--foreground) 32%, var(--background));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+}
+.selection-slot[data-selected="true"] {
+  --parcel-top: color-mix(in srgb, var(--accent) 32%, var(--background));
+  --parcel-front: color-mix(in srgb, var(--accent) 60%, var(--background));
+  --parcel-side: color-mix(in srgb, var(--accent) 88%, var(--background));
+  color: var(--accent);
+}
+.selection-slot .parcel { width: min(100%, 155px); margin-bottom: var(--space-2); }
+.selection-slot span:first-of-type { font-size: 16px; font-weight: 650; }
+.selection-slot strong { font-weight: 650; margin-top: var(--space-1); }
+.selection-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  justify-content: space-between;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+.selection-result strong { margin-left: var(--space-1); color: var(--foreground); }
